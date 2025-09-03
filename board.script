@@ -1,0 +1,129 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+// Classe que representa uma tarefa
+class Tarefa {
+    private String descricao;
+    private boolean concluida
+
+
+
+
+
+
+Você disse:
+CRIE BEM ELAORADO, FAÇA DE ACORDO COM O MEU DIA, ACORDO CEDO, VOU TRABALHAR, DEPOIS MALHAR, FACULDADE E POR FIM DORMIR
+
+
+O ChatGPT disse:
+Perfeito! Podemos criar um board de tarefas em Java que represente o seu dia, com tarefas em sequência: acordar cedo, trabalhar, malhar, faculdade e dormir. Vou criar um código bem estruturado, usando POO, permitindo marcar tarefas como concluídas, exibir status e manter tudo organizado no console.
+
+java
+Copiar código
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+// Classe que representa uma Tarefa
+class Tarefa {
+    private String descricao;
+    private boolean concluida;
+
+    public Tarefa(String descricao) {
+        this.descricao = descricao;
+        this.concluida = false;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public boolean isConcluida() {
+        return concluida;
+    }
+
+    public void concluir() {
+        this.concluida = true;
+    }
+
+    @Override
+    public String toString() {
+        return (concluida ? "[X] " : "[ ] ") + descricao;
+    }
+}
+
+// Classe que representa o Board de Tarefas
+class BoardTarefas {
+    private List<Tarefa> tarefas;
+
+    public BoardTarefas() {
+        tarefas = new ArrayList<>();
+    }
+
+    public void adicionarTarefa(Tarefa tarefa) {
+        tarefas.add(tarefa);
+    }
+
+    public void mostrarTarefas() {
+        System.out.println("\n--- Seu Board de Tarefas ---");
+        for (int i = 0; i < tarefas.size(); i++) {
+            System.out.println((i + 1) + ". " + tarefas.get(i));
+        }
+    }
+
+    public void concluirTarefa(int indice) {
+        if (indice >= 0 && indice < tarefas.size()) {
+            tarefas.get(indice).concluir();
+            System.out.println("Tarefa concluída: " + tarefas.get(indice).getDescricao());
+        } else {
+            System.out.println("Índice inválido!");
+        }
+    }
+
+    public boolean todasConcluidas() {
+        for (Tarefa t : tarefas) {
+            if (!t.isConcluida()) return false;
+        }
+        return true;
+    }
+}
+
+// Classe principal
+public class MeuDiaBoard {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        BoardTarefas board = new BoardTarefas();
+
+        // Adicionando tarefas do seu dia
+        board.adicionarTarefa(new Tarefa("Acordar cedo"));
+        board.adicionarTarefa(new Tarefa("Trabalhar"));
+        board.adicionarTarefa(new Tarefa("Malhar"));
+        board.adicionarTarefa(new Tarefa("Faculdade"));
+        board.adicionarTarefa(new Tarefa("Dormir"));
+
+        boolean continuar = true;
+
+        while (continuar) {
+            board.mostrarTarefas();
+            System.out.println("\nDigite o número da tarefa que você concluiu (0 para sair): ");
+            int opcao = scanner.nextInt();
+
+            if (opcao == 0) {
+                continuar = false;
+                break;
+            }
+
+            board.concluirTarefa(opcao - 1);
+
+            if (board.todasConcluidas()) {
+                System.out.println("\nParabéns! Você concluiu todas as tarefas do dia!");
+                continuar = false;
+            }
+        }
+
+        System.out.println("\nFim do Board de Tarefas.");
+        scanner.close();
+    }
+}
